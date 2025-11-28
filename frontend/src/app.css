@@ -1,0 +1,145 @@
+	.container {
+		padding: 2rem;
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	h1 {
+		color: #333;
+		margin-bottom: 2rem;
+    text-align: center;
+	}
+
+	/* Layout responsive: empilé en mobile, côte à côte en desktop */
+	.tables-wrapper {
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+	}
+
+	@media (min-width: 1024px) {
+		.tables-wrapper {
+			flex-direction: row;
+		}
+
+		.inactive-section,
+		.active-section {
+			flex: 1;
+		}
+	}
+
+	section {
+		margin-bottom: 0;
+	}
+
+	h2 {
+		color: #555;
+		margin-bottom: 1rem;
+		border-bottom: 2px solid #e0e0e0;
+		padding-bottom: 0.5rem;
+	}
+
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+		margin-bottom: 1rem;
+	}
+
+	thead {
+		background-color: #f5f5f5;
+	}
+
+	th,
+	td {
+		padding: 1rem;
+		text-align: left;
+		border-bottom: 1px solid #ddd;
+	}
+
+	th {
+		font-weight: 600;
+		color: #333;
+	}
+
+	tbody tr:hover {
+		background-color: #f9f9f9;
+	}
+
+	tr.loading {
+		opacity: 0.7;
+		background-color: #fffacd;
+	}
+
+	tr.error {
+		background-color: #ffe6e6;
+	}
+
+	input[type='checkbox'] {
+		cursor: pointer;
+		accent-color: #007bff;
+	}
+
+	input[type='checkbox']:disabled {
+		cursor: not-allowed;
+		opacity: 0.5;
+	}
+
+	.status-loading {
+		color: #ff9800;
+		font-weight: 500;
+	}
+
+	.status-idle {
+		color: #4caf50;
+		font-weight: 500;
+	}
+
+	.status-error {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		color: #d32f2f;
+		font-weight: 500;
+	}
+
+	.retry-btn {
+		padding: 0.25rem 0.5rem;
+		font-size: 0.75rem;
+		background-color: #d32f2f;
+		color: white;
+		border: none;
+		border-radius: 4px;
+		cursor: pointer;
+		transition: background-color 0.2s;
+	}
+
+	.retry-btn:hover {
+		background-color: #b71c1c;
+	}
+
+	.move-btn {
+		padding: 0.75rem 1.5rem;
+		background-color: #007bff;
+		color: white;
+		border: none;
+		border-radius: 4px;
+		cursor: pointer;
+		font-size: 1rem;
+		font-weight: 600;
+		transition: background-color 0.2s;
+	}
+
+	.move-btn:hover:not(:disabled) {
+		background-color: #0056b3;
+	}
+
+	.move-btn:disabled {
+		background-color: #ccc;
+		cursor: not-allowed;
+	}
+
+	p {
+		color: #999;
+		font-style: italic;
+	}

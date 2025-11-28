@@ -1,0 +1,27 @@
+# Dependencies
+node_modules
+bun.lockb
+
+# SvelteKit build
+.svelte-kit
+build
+dist
+.output
+
+# Env
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+
+# Editor
+.vscode
+.idea
+
+# Logs
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+pnpm-debug.log
