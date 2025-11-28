@@ -2,7 +2,7 @@ import { writable, derived } from 'svelte/store';
 import { client } from '$lib/core/client';
 import type { LoanWithState, Loan } from '$lib/types/loan.types';
 
-// État principal
+// principal States
 export const inactiveLoans = writable<LoanWithState[]>([]);
 export const activeLoans = writable<LoanWithState[]>([]);
 export const inactiveLoanCount = writable(0);
@@ -10,15 +10,13 @@ export const activeLoanCount = writable(0);
 export const selectedInactiveIds = writable<Set<number>>(new Set());
 export const isMoving = writable(false);
 
-// Store dérivé pour vérifier si tous les prêts sont sélectionnés
+// Derived store to check if all inactive loans are selected
 export const allInactiveSelected = derived(
 	[inactiveLoans, selectedInactiveIds],
 	([$loans, $selected]) => $selected.size === $loans.length && $loans.length > 0
 );
 
-/**
- * Charge les données depuis l'API
- */
+// Load initial data
 export async function loadData() {
 	try {
 		const [inactive, active, inactiveCount, activeCount] = await Promise.all([
@@ -37,9 +35,7 @@ export async function loadData() {
 	}
 }
 
-/**
- * Bascule la sélection d'un prêt
- */
+// toggle inactive loan selection
 export function toggleLoanSelection(loanId: number) {
 	selectedInactiveIds.update((ids) => {
 		const newIds = new Set(ids);
@@ -52,9 +48,7 @@ export function toggleLoanSelection(loanId: number) {
 	});
 }
 
-/**
- * Sélectionne/désélectionne tous les prêts inactifs
- */
+// toggle all inactive loans selection
 export function toggleAllLoansSelection() {
 	selectedInactiveIds.update((ids) => {
 		let $inactiveLoans: LoanWithState[] = [];
@@ -70,9 +64,7 @@ export function toggleAllLoansSelection() {
 	});
 }
 
-/**
- * Déplace les prêts sélectionnés vers les prêts actifs
- */
+// move selected loans to active loans
 export async function moveSelectedLoans() {
 	isMoving.set(true);
 
@@ -87,7 +79,7 @@ export async function moveSelectedLoans() {
 		$inactiveLoans = loans;
 	})();
 
-	// Marquer les prêts comme en cours de chargement
+	// Mark loans as loading
 	for (const loanId of $selectedIds) {
 		const loanIndex = $inactiveLoans.findIndex((l) => l.id === loanId);
 		if (loanIndex !== -1) {
@@ -96,16 +88,16 @@ export async function moveSelectedLoans() {
 	}
 	inactiveLoans.set([...$inactiveLoans]);
 
-	// Déplacer chaque prêt
+	// Move each loan
 	for (const loanId of $selectedIds) {
 		try {
 			const loan = await client.moveLoanToActive.mutate(loanId);
 
-			// Retirer du tableau inactif et ajouter à actif
+			// Remove from inactive array and add to active array
 			inactiveLoans.update((loans) => loans.filter((l) => l.id !== loanId));
 			activeLoans.update((loans) => [...loans, loan]);
 
-			// Mettre à jour les comptages
+			// Update counts
 			inactiveLoanCount.update((count) => count - 1);
 			activeLoanCount.update((count) => count + 1);
 		} catch (error: any) {
@@ -121,12 +113,12 @@ export async function moveSelectedLoans() {
 		}
 	}
 
-	// Réinitialiser
+	// Reset
 	selectedInactiveIds.set(new Set());
 	isMoving.set(false);
 }
 
-//Efface les erreurs d'un prêt
+// Clear errors for a loan
 export function clearErrors(loanId: number) {
 	inactiveLoans.update((loans) => {
 		const loanIndex = loans.findIndex((l) => l.id === loanId);
@@ -137,7 +129,7 @@ export function clearErrors(loanId: number) {
 	});
 }
 
-//Calcule le solde courant (dette initiale - payé)
+// Calculate the current balance (initial debt - paid)
 export function calculateCurrentBalance(loan: Loan): number {
 	return loan.initialDebt - loan.paid;
 }
